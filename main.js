@@ -242,8 +242,6 @@ if (marca) {
       : { trigger: '.marca', start: 'top 80%', end: 'bottom 20%', scrub: 1 } });
     tl.fromTo('.marca .iso', { scale: .72, rotate: -8, opacity: .3 }, { scale: 1.05, rotate: 0, opacity: .95, ease: 'none' }, 0)
       .fromTo('.marca .iso .feixe-luz', { '--p': 0 }, { '--p': 1, ease: 'none' }, 0)
-      .fromTo('.marca .palavra', { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, ease: 'none' }, .15)
-      .fromTo('.marca .palavra .feixe-luz', { '--p': 0 }, { '--p': 1, ease: 'none' }, .3)
       .to('.marca .acende .pw', { opacity: 1, stagger: .02, ease: 'none' }, .2);
   });
 }
