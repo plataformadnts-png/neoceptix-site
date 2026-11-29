@@ -153,8 +153,8 @@ if (doses.length) doses.forEach(b => b.addEventListener('click', () => {
   doses.forEach(x => { x.classList.toggle('ativo', x === b); x.setAttribute('aria-pressed', String(x === b)); });
   const f = b.dataset.img; if (!f) return;
   const vial = $('.prod-palco .vial'), ficha = $('.ficha-img img');
-  if (vial) { vial.classList.add('troca'); setTimeout(() => { vial.src = `../img/produtos/${f}.webp`; vial.alt = vial.alt.replace(/\S+$/, b.textContent); vial.onload = () => vial.classList.remove('troca'); }, reduz ? 0 : 300); }
-  if (ficha) ficha.src = `../img/fichas/${f}.webp`;
+  if (vial) { vial.classList.add('troca'); setTimeout(() => { vial.src = `../img/${vial.classList.contains('ficha-principal') ? 'fichas' : 'produtos'}/${f}.webp`; vial.alt = vial.alt.replace(/\S+$/, b.textContent); vial.onload = () => vial.classList.remove('troca'); }, reduz ? 0 : 300); }
+  if (ficha) ficha.src = `../img/produtos/${f}.webp`;
   $$('.prod-info .acoes a[href*="wa.me"]').forEach(a => { const u = new URL(a.href); const t = u.searchParams.get('text'); if (t) { u.searchParams.set('text', t.replace(/\(([^)]*)\)/, `(${b.textContent})`)); a.href = u.href; } });
 }));
 
